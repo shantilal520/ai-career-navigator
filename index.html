@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Career Navigator</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#080e1e;
+color:white;
+}
+
+header{
+background:#111a30;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+color:#60a5fa;
+font-size:21px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:15px;
+}
+
+.hero{
+text-align:center;
+padding:65px 15px 35px;
+}
+
+.hero h1{
+font-size:36px;
+}
+
+.hero span{
+color:#60a5fa;
+}
+
+.hero p{
+color:#cbd5e1;
+line-height:1.7;
+}
+
+button{
+background:#2563eb;
+color:white;
+border:0;
+padding:13px 22px;
+border-radius:8px;
+font-size:15px;
+cursor:pointer;
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+padding:25px;
+}
+
+.card{
+background:#17233d;
+padding:22px;
+border-radius:12px;
+}
+
+.card h3{
+color:#60a5fa;
+}
+
+.advisor{
+max-width:650px;
+margin:35px auto;
+padding:25px;
+background:#111a30;
+border-radius:15px;
+}
+
+.advisor h2{
+color:#60a5fa;
+text-align:center;
+}
+
+input,select{
+width:100%;
+padding:14px;
+margin:10px 0;
+border-radius:7px;
+border:1px solid #334155;
+background:#1e293b;
+color:white;
+font-size:15px;
+}
+
+.result{
+display:none;
+margin-top:20px;
+background:#17233d;
+padding:20px;
+border-radius:10px;
+line-height:1.8;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#94a3b8;
+}
+
+@media(max-width:500px){
+.hero h1{font-size:28px}
+header{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🚀 AI Career Navigator</div>
+<nav>
+<a href="#">Home</a>
+<a href="#features">Features</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Discover Your <span>Future Career</span></h1>
+
+<p>
+Your personal career guidance platform.
+<br>
+Discover your skills, explore opportunities
+and build your future.
+</p>
+
+<a href="#advisor">
+<button>Start Career Analysis</button>
+</a>
+</section>
+
+<section class="features" id="features">
+
+<div class="card">
+<h3>🎯 Career Advisor</h3>
+<p>Find career options based on your interests.</p>
+</div>
+
+<div class="card">
+<h3>📄 Resume Analyzer</h3>
+<p>Improve your resume and identify missing skills.</p>
+</div>
+
+<div class="card">
+<h3>💡 Skill Gap Analysis</h3>
+<p>Discover skills needed for your dream career.</p>
+</div>
+
+<div class="card">
+<h3>📚 Learning Roadmap</h3>
+<p>Build your personalized learning journey.</p>
+</div>
+
+<div class="card">
+<h3>🎤 Interview Preparation</h3>
+<p>Practice interview questions and improve confidence.</p>
+</div>
+
+<div class="card">
+<h3>💼 Internship Finder</h3>
+<p>Explore internship opportunities.</p>
+</div>
+
+</section>
+
+<section class="advisor" id="advisor">
+
+<h2>🤖 AI Career Advisor</h2>
+
+<p>Enter your details to discover suitable career paths.</p>
+
+<input id="name" placeholder="Enter your name">
+
+<select id="education">
+<option value="">Select Education</option>
+<option>10th Pass</option>
+<option>12th Pass</option>
+<option>Diploma</option>
+<option>BCA</option>
+<option>BBA</option>
+<option>B.Tech</option>
+<option>Graduate</option>
+</select>
+
+<select id="interest">
+<option value="">Select Your Interest</option>
+<option value="technology">Technology & Computers</option>
+<option value="business">Business & Management</option>
+<option value="design">Design & Creativity</option>
+<option value="data">Data & Analytics</option>
+</select>
+
+<input id="skills" placeholder="Your Skills (e.g. HTML, Java, Excel)">
+
+<button onclick="analyze()">Analyze My Career</button>
+
+<div class="result" id="result"></div>
+
+</section>
+
+<footer>
+© 2026 AI Career Navigator | Built with Innovation
+</footer>
+
+<script>
+
+function analyze(){
+
+let name=document.getElementById("name").value.trim();
+let education=document.getElementById("education").value;
+let interest=document.getElementById("interest").value;
+let skills=document.getElementById("skills").value.trim();
+
+if(!name || !education || !interest || !skills){
+alert("Please fill all details!");
+return;
+}
+
+let career="";
+let roadmap="";
+
+if(interest==="technology"){
+career="Web Developer, Software Developer, Cloud Engineer";
+roadmap="HTML → CSS → JavaScript → React → AWS";
+}
+
+else if(interest==="business"){
+career="Business Analyst, Marketing Executive, Business Manager";
+roadmap="Business Basics → Excel → Communication → Digital Marketing";
+}
+
+else if(interest==="design"){
+career="UI/UX Designer, Graphic Designer, Web Designer";
+roadmap="Design Basics → Figma → UI Design → UX Research → Portfolio";
+}
+
+else if(interest==="data"){
+career="Data Analyst, Business Intelligence Analyst, Data Scientist";
+roadmap="Excel → SQL → Python → Statistics → Power BI";
+}
+
+let output=`
+<h3>Welcome, ${name}! 🎉</h3>
+
+<p><b>Your Education:</b> ${education}</p>
+
+<p><b>Your Skills:</b> ${skills}</p>
+
+<h3>Recommended Careers</h3>
+<p>${career}</p>
+
+<h3>Your Learning Roadmap</h3>
+<p>${roadmap}</p>
+
+<p><b>Next Step:</b> Start learning the first skill and build a small practical project.</p>
+
+<p style="color:#fbbf24">
+Note: These are preliminary rule-based suggestions, not an AI-generated assessment.
+</p>
+`;
+
+let result=document.getElementById("result");
+
+result.innerHTML=output;
+result.style.display="block";
+
+result.scrollIntoView({behavior:"smooth"});
+
+}
+
+</script>
+
+</body>
+</html>
