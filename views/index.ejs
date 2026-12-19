@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Navigator</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body><header>
+    <div class="logo">🚀 AI Career Navigator</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="#features">Features</a>
+        <a href="#advisor">Career Advisor</a>
+    </nav>
+</header><section class="hero">
+    <h1>Discover Your <span>Future Career</span></h1>
+    <p>Your personal career guidance platform.</p>
+    <a href="#advisor"><button>Start Career Analysis →</button></a>
+</section><section id="features" class="features">
+    <div class="card">
+        <h3>🎯 Career Advisor</h3>
+        <p>Discover suitable career options.</p>
+    </div>
+    <div class="card">
+        <h3>📄 Resume Analyzer</h3>
+        <p>Improve your resume.</p>
+    </div>
+    <div class="card">
+        <h3>💡 Skill Gap Analysis</h3>
+        <p>Discover the skills you need.</p>
+    </div>
+    <div class="card">
+        <h3>📚 Learning Roadmap</h3>
+        <p>Build your learning journey.</p>
+    </div>
+</section><section class="advisor" id="advisor">
+    <h2>🤖 Career Advisor</h2><input type="text" id="name" placeholder="Enter Your Name">
+
+<select id="education">
+    <option value="">Select Education</option>
+    <option>BCA</option>
+    <option>BBA</option>
+    <option>B.Tech</option>
+    <option>Graduate</option>
+    <option>12th Pass</option>
+</select>
+
+<select id="interest">
+    <option value="">Select Interest</option>
+    <option value="technology">Technology</option>
+    <option value="business">Business</option>
+    <option value="design">Design</option>
+    <option value="data">Data Analytics</option>
+</select>
+
+<input type="text" id="skills" placeholder="Enter Your Skills">
+
+<button onclick="analyze()">Analyze My Career</button>
+
+<div class="result" id="result"></div>
+
+</section><footer>
+    <p>© 2026 AI Career Navigator</p>
+</footer><script src="/script.js"></script></body>
+</html>
